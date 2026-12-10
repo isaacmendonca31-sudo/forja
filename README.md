@@ -222,3 +222,33 @@ FORJA foi pensado como uma ferramenta prática, leve e útil para acompanhamento
 ---
 
 Desenvolvido para apoiar o acompanhamento de treinos, volume, consistência e progresso ao longo do tempo.
+
+## Histórico de versões
+
+### 3.0
+
+Fundo em gradiente WebGL próprio (reage ao rank), navegação flutuante, hero luminoso e trilho horizontal de treinos. Ver [`docs/DESIGN-3.0.md`](docs/DESIGN-3.0.md).
+
+### 2.0
+
+Treino com cabeçalho compacto, pausa e cards recolhíveis; timer de descanso circular com presets; resumo com efeitos por rank e esforço percebido (RPE) opcional; sincronização entre aparelhos com Supabase (opcional).
+
+### 1.3.0 (vidro fumê + ranks)
+
+- **Redesign Glassmorphism:** fundo preto/grafite com painéis de vidro fumê (translúcidos, blur moderado, reflexo verde discreto na borda, botões principais verde-limão).
+- **Fundo de luz animado:** manchas verdes difusas movidas lentamente por CSS (`transform` apenas, sem vídeo/GIF/JS), atrás de todo o conteúdo. `prefers-reduced-motion` desliga.
+- **Dashboard:** próximo treino em destaque com botão de iniciar, progresso semanal e resumo do último treino (com rank).
+- **Evolução:** gráfico com área sob a linha e melhor marca destacada; seção "Recordes de carga".
+- **Ranks C / B / A / S / SSS** por exercício e por treino (veja `docs/RANK.md`). O rank final aparece no resumo, no histórico e colore suavemente a iluminação do app.
+
+### 1.2.0 (fluxo, feedback e dados de teste)
+
+- **Início focado no treino de hoje:** exercícios do dia, duração estimada e um botão grande; o ritmo semanal fica em segundo plano. Primeira abertura mostra 3 perguntas rápidas para montar a ficha.
+- **Registro rápido de séries:** usa a sugestão da última sessão; a carga da série seguinte acompanha a que você acabou de usar; a próxima série é destacada e preenchida automaticamente.
+- **Feedback imediato:** vibração (só onde há suporte e se "Vibrar" estiver ligado), animação curta, anúncio para leitores de tela e aviso de **recorde** (carga, repetições ou volume).
+- **Cronômetro** com barra de progresso, ±15 s, "Pular" e botão manual de descanso.
+- **Troca de exercício** preservando as séries já feitas (elas ficam no exercício original; o substituto assume as restantes).
+- **Resumo de conclusão:** duração, volume, séries, exercícios, comparação com o treino anterior e recordes.
+- **Estados vazios orientadores**, carregamento inicial e animações curtas que respeitam `prefers-reduced-motion`.
+- **Modo desenvolvedor (Ajustes):** gera um histórico SIMULADO para testar gráficos e sugestões. Fica em chaves próprias (`forja:demo*`), **fora do backup, da sincronização e do app real**.
+- **Análise em Python** (`scripts/analyze.py`) para estudo e gráficos de desempenho (veja abaixo).
